@@ -1,0 +1,148 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冬日暖心祝福</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "微软雅黑", "Arial Rounded MT Bold", sans-serif; background: #1a233a; min-height: 100vh; overflow: hidden; }
+        /* 飘雪效果 */
+        .snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .card { position: relative; z-index: 2; background: rgba(255, 255, 255, 0.95); border-radius: px; padding: px 30px; max-width: 550px; width: 90%; margin: 50px auto; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15); text-align: center; }
+        .title { color: #2d3748; font-size: 32px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .title i { color: #4299e1; font-size: 36px; }
+        .subtitle { color: #718096; font-size: 18px; margin-bottom: 40px; }
+        .bless-box { background: linear-gradient(135deg, #e8f4f8 0%, #f0f8fb 100%); border-radius: 18px; padding: 30px; margin: 25px 0; min-height: 140px; display: flex; align-items: center; justify-content: center; }
+        .bless-text { color: #2d3748; font-size: 22px; line-height: 1.8; font-weight: 500; }
+        .btn-group { margin: 20px 0; }
+        .btn { padding: 14px 36px; border: none; border-radius: 50px; font-size: 18px; font-weight: 600; cursor: pointer; margin: 0 10px 15px; transition: all 0.3s ease; }
+        .btn-primary { background: #4299e1; color: white; }
+        .btn-primary:hover { background: #3182ce; transform: translateY(-3px); box-shadow: 0 8px 15px rgba(66, 153, 225, 0.3); }
+        .btn-secondary { background: #f5f5f5; color: #4a5568; border: 2px solid #e2e8f0; }
+        .btn-secondary:hover { background: #f8f8f8; transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05); }
+        .message-section { margin-top: 35px; display: none; }
+        .message-label { color: #4a5568; font-size: 18px; margin-bottom: 15px; display: block; text-align: left; }
+        #message-input { width: 100%; padding: 18px; border: 2px solid #e2e8f0; border-radius: 15px; font-size: 16px; resize: none; height: 120px; margin-bottom: 20px; font-family: inherit; }
+        .share-section { margin-top: 30px; padding: 20px; background: #fafafa; border-radius: 15px; text-align: left; }
+        .share-label { color: #4a5568; font-size: 16px; margin-bottom: 10px; display: block; }
+        .share-link { color: #4299e1; font-size: 14px; word-break: break-all; padding: 10px; background: white; border-radius: 8px; border: 1px solid #e8f4f8; }
+        .footer { margin-top: 40px; color: #a0aec0; font-size: 14px; }
+    </style>
+    <!-- 引入图标库 -->
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 飘雪容器 -->
+    <div class="snow" id="snow"></div>
+
+    <div class="card">
+        <h1 class="title"><<i class="fas fa-snowflake"></</i> 冬日暖心祝福</h1>
+        <p class="subtitle">愿寒风有暖，冬日常安</p >
+
+        <div class="bless-box">
+            <p class="bless-text" id="blessContent">点击按钮，接收专属冬日美好～</p >
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-primary" onclick="changeBless()">换一句祝福</button>
+            <button class="btn btn-secondary" onclick="showMessageSection()">给TA留言</button>
+        </div>
+
+        <!-- 留言区域 -->
+        <div class="message-section" id="messageSection">
+            <label class="message-label" for="message-input">写下你想对TA说的话：</label>
+            <textarea id="message-input" placeholder="比如：天冷多穿衣，记得好好吃饭呀～"></textarea>
+            <button class="btn btn-primary" onclick="submitMessage()">发送留言</button>
+        </div>
+
+        <!-- 分享链接区域 -->
+        <div class="share-section" id="shareSection" style="display: none;">
+            <span class="share-label">专属分享链接（复制发给朋友）：</span>
+            <div class="share-link" id="shareLink">https://winter-blessing.com/xxx</div>
+        </div>
+
+        <div class="footer">
+            <p>💌 愿这个冬天，温暖与你相伴</p >
+        </div>
+    </div>
+
+    <script>
+        // 冬日祝福话术库
+        const blessList = [
+            "天冷了，记得添衣保暖，别让寒风冻着你～ 愿你冬日有暖，心中有爱❤️",
+            "冬日漫漫，照顾好自己：多喝温水，少吃生冷，睡个好觉，比什么都重要～",
+            "雪花飘落，思念升温～ 好久没见，愿你一切顺遂，有空约个热火锅呀🍲",
+            "寒风再烈，也挡不住温暖的牵挂～ 你要好好的，平安喜乐，万事顺意～",
+            "冬日宜：养生、进补、晒太阳、想朋友～ 我把想念和祝福，一起打包送给你～",
+            "愿你这个冬天：穿得暖，吃得香，睡得好，笑得甜，所有美好都如期而至～",
+            "天寒地冻，记得裹紧外套，戴好围巾～ 我的关心，就是你冬日里的小太阳☀️",
+            "冬来无恙，顺问东安～ 愿寒风有信，岁月无忧，你始终被温柔以待～",
+            "降温了别硬扛，该穿秋裤穿秋裤，该喝热饮喝热饮～ 健康才是最重要的呀～",
+            "雪花是冬天的来信，而我是你的牵挂～ 愿你冬日不冷，快乐不减，好运连连～"
+        ];
+
+        // 切换祝福话术
+        function changeBless() {
+            const randomIndex = Math.floor(Math.random() * blessList.length);
+            document.getElementById("blessContent").textContent = blessList[randomIndex];
+        }
+
+        // 显示留言区域
+        function showMessageSection() {
+            document.getElementById("messageSection").style.display = "block";
+            document.getElementById("shareSection").style.display = "block";
+        }
+
+        // 提交留言
+        function submitMessage() {
+            const message = document.getElementById("message-input").value.trim();
+            if (message) {
+                alert(`✅ 留言发送成功！\n你对TA说：${message}\nTA已经收到你的冬日暖意啦～`);
+                document.getElementById("message-input").value = "";
+            } else {
+                alert("💡 请写下你想对TA说的冬日祝福呀～");
+            }
+        }
+
+        // 生成随机专属分享链接
+        const randomLink = "https://winter-blessing.com/" + Math.random().toString(36).substr(2, 10);
+        document.getElementById("shareLink").textContent = randomLink;
+
+        // 飘雪效果实现
+        function createSnow() {
+            const snowContainer = document.getElementById("snow");
+            const snowCount = 150; // 雪花数量
+
+            for (let i = 0; i < snowCount; i++) {
+                const snow = document.createElement("div");
+                // 雪花样式
+                snow.style.position = "absolute";
+                snow.style.width = Math.random() * 8 + 2 + "px";
+                snow.style.height = snow.style.width;
+                snow.style.backgroundColor = "white";
+                snow.style.borderRadius = "50%";
+                snow.style.opacity = Math.random() * 0.8 + 0.2;
+                snow.style.left = Math.random() * 100 + "vw";
+                snow.style.top = Math.random() * -100 + "px";
+                snow.style.animation = `fall ${Math.random() * 10 + 10}s linear infinite`;
+                snow.style.filter = "blur(1px)";
+
+                snowContainer.appendChild(snow);
+            }
+        }
+
+        // 雪花飘落动画
+        const style = document.createElement("style");
+        style.textContent = `
+            @keyframes fall {
+                0% { transform: translateY(0) translateX(0); }
+                100% { transform: translateY(100vh) translateX(Math.random() * 50px - 25px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 初始化飘雪
+        createSnow();
+    </script>
+</body>
+</html>
